@@ -1,3 +1,3 @@
-import type { Pokemon, PokemonList, PokemonState } from "./pokemon.types";
+import type { Pokemon, PokemonState } from "./pokemon.types";
 
-export type { Pokemon, PokemonList, PokemonState }
+export type { Pokemon, PokemonState }

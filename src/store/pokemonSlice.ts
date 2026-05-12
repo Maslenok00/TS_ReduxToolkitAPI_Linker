@@ -1,32 +1,34 @@
 import type { PokemonState } from "@/types";
-import { createAsyncThunk, createSlice } from "@reduxjs/toolkit";
+import { createAsyncThunk, createSlice, type PayloadAction } from "@reduxjs/toolkit";
 
 
 const initialState: PokemonState = {
-    result: {
-        count: 0,
-        next: null,
-        previous: null,
-        results: []
-    },
-    isLoading: false,
-    error: null
+    pokemons: [],
+    isLoading: true,
+    error: null,
+    selectedPokemonId: null
 }
 
 export const fetchPokemons = createAsyncThunk('pokemon/fetchAll', async () => {
-    const response = await fetch('https://pokeapi.co/api/v2/pokemon')
-    const pokemonList = await response.json()
-    
-    return pokemonList
+    const ids = Array.from({ length: 20 }, (_, i) => i + 1)
+    const response = await Promise.all(
+        ids.map(id => fetch(`https://pokeapi.co/api/v2/pokemon/${id}`).then((r) => r.json()))
+    )
+   
+    return response
 })
 
 export const PokemonSlice = createSlice({
     name: "allPokemon",
     initialState,
-    reducers: {},
+    reducers: {
+        getPokemonId(state, action: PayloadAction<number>) {
+            state.selectedPokemonId = action.payload
+        }
+    },
     extraReducers(builder) {
         builder.addCase(fetchPokemons.fulfilled, (state, action) => {
-            state.result = action.payload
+            state.pokemons = action.payload
             state.isLoading = false
         }),
         builder.addCase(fetchPokemons.pending, (state) => {
@@ -38,3 +40,5 @@ export const PokemonSlice = createSlice({
         })
     },
 })
+
+export const { getPokemonId } = PokemonSlice.actions

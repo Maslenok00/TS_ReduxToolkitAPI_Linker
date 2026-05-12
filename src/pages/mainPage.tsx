@@ -1,19 +1,23 @@
 import { usePokemon } from "@/hook/action/useAllPokemonUse";
 import { useAllPokemonState } from "@/hook/state/allPokemonState";
+import { PokemonCard } from "@/component";
 
 
 const MainPage: React.FC = () => {
     usePokemon()
 
     const pokemon = useAllPokemonState()
-
-    return(
+    
+    if (pokemon.isLoading) {
+        return (<>Загрузка</>)
+    } else return(
         <div>
-            {pokemon.result.results.map((p) => (
-                <div key={p.name}>
-                    <img src={p.url} alt="" />
-                    <p>{p.name}</p>
-                </div>
+            {pokemon.pokemons.map((pok) => (
+                <PokemonCard 
+                    id={pok.id} 
+                    name={pok.name}
+                    sprites={pok.sprites}
+                />
             ))}
         </div>
     )

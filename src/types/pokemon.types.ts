@@ -1,17 +1,16 @@
-export interface Pokemon {
-    name: string,
-    url: string,
+export interface PokemonSprites {
+    front_default?: string
 }
 
-export interface PokemonList {
-    count: number,
-    next: string | null,
-    previous: string | null,
-    results: Array<Pokemon>
+export interface Pokemon {
+    id: number,
+    name: string,
+    sprites: PokemonSprites,
 }
 
 export interface PokemonState {
-    result: PokemonList,
+    pokemons: Pokemon[],
     isLoading: boolean,
     error: string | null,
+    selectedPokemonId: number | null,
 }
