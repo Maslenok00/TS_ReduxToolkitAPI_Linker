@@ -1,11 +1,13 @@
-import { MainPage } from "@/pages"
+import { MainPage, PokemonPage } from "@/pages"
+import { Route, Routes } from "react-router-dom"
 
 function App() {
 
   return (
-    <div>
-      <MainPage />
-    </div>
+    <Routes> 
+      <Route path="/" element={<MainPage/>}/>
+      <Route path="/pokemon/:id" element={<PokemonPage/>}/>
+    </Routes>    
   )
 }
 

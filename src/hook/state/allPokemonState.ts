@@ -2,7 +2,7 @@ import { useAppSelector } from "@/store/store"
 
 
 export const useAllPokemonState = () => {
-    const { pokemons, isLoading, error, selectedPokemonId } = useAppSelector((state) => state.allPokemon)
+    const { pokemons, isLoading, error, selectedPokemon } = useAppSelector((state) => state.allPokemon)
         
-    return { pokemons, isLoading, error, selectedPokemonId }
+    return { pokemons, isLoading, error, selectedPokemon }
 }

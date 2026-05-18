@@ -1,3 +1,4 @@
-import MainPage from "./mainPage"
+import MainPage from "./main/mainPage"
+import { PokemonPage } from "./pokemonPage/pokemonPage"
 
-export { MainPage }
+export { MainPage, PokemonPage }

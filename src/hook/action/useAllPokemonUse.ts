@@ -1,6 +1,6 @@
 import { useAppDispatch } from "@/store/store"
-import { useCallback, useEffect } from "react"
-import { fetchPokemons, getPokemonId } from "@/store/pokemonSlice"
+import { useEffect } from "react"
+import { fetchPokemons } from "@/store/pokemonSlice"
 
 
 export const usePokemon = () => {
@@ -8,13 +8,4 @@ export const usePokemon = () => {
     useEffect(() => {
         dispatch(fetchPokemons())
     }, [])
-}
-
-export const useGetPokemonId = () => {
-    const dispatch = useAppDispatch()
-    const handleSelect = useCallback((id:number) => {
-        dispatch(getPokemonId(id))
-    }, [dispatch])
-
-    return handleSelect
 }

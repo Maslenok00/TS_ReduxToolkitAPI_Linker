@@ -17,6 +17,12 @@ const MainPage: React.FC = () => {
                     id={pok.id} 
                     name={pok.name}
                     sprites={pok.sprites}
+                    height={pok.height}
+                    weight={pok.weight}
+                    base_experience={pok.base_experience}
+                    abilities={pok.abilities}
+                    types={pok.types}
+                    stats={pok.stats}
                 />
             ))}
         </div>

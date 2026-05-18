@@ -1,15 +1,15 @@
 import type { Pokemon } from "@/types"
-import { useGetPokemonId } from "@/hook/action/useAllPokemonUse"
+import { useNavigate } from "react-router-dom";
 
 
 export const PokemonCard: React.FC<Pokemon> = ({ id, name, sprites }) => {
-    const handleSelect = useGetPokemonId();
+
+    const navigate = useNavigate();
 
     return (
-        <div key={id} onClick={() => handleSelect(id)}>
+        <div key={id} onClick={() => navigate(`/pokemon/${id}`)}>
             <p>{name}</p>
             <img src={sprites?.front_default} alt="" />
-            <p>{}</p>
         </div>
     )
 }
