@@ -3,9 +3,10 @@ import { useEffect } from "react"
 import { fetchPokemons } from "@/store/pokemonSlice"
 
 
-export const usePokemon = () => {
+export const usePokemon = (page: number) => {
     const dispatch = useAppDispatch()
+
     useEffect(() => {
-        dispatch(fetchPokemons())
-    }, [])
+        dispatch(fetchPokemons(page))
+    }, [page])
 }

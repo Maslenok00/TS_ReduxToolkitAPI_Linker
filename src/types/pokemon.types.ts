@@ -44,4 +44,5 @@ export interface PokemonState {
     isLoading: boolean,
     error: string | null,
     selectedPokemon: Pokemon | null
+    page: number
 }

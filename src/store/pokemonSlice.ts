@@ -6,11 +6,12 @@ const initialState: PokemonState = {
     pokemons: [],
     isLoading: true,
     error: null,
-    selectedPokemon: null
+    selectedPokemon: null,
+    page: 1
 }
 
-export const fetchPokemons = createAsyncThunk('pokemon/fetchAll', async () => {
-    const ids = Array.from({ length: 20 }, (_, i) => i + 1)
+export const fetchPokemons = createAsyncThunk('pokemon/fetchAll', async (page: number) => {
+    const ids = Array.from({ length: 20 }, (_, i) => (page - 1) * 20 + i + 1)
     const response = await Promise.all(
         ids.map(id => fetch(`https://pokeapi.co/api/v2/pokemon/${id}`).then((r) => r.json()))
     )
@@ -27,7 +28,14 @@ export const fetchPokemonById = createAsyncThunk(`pokemon/fetchPokemon`, async (
 export const PokemonSlice = createSlice({
     name: "allPokemon",
     initialState,
-    reducers: {},
+    reducers: {
+        nextPage(state) {
+            state.page += 1
+        },
+        prevPage(state) {
+            state.page -= 1
+        }  
+    },
     extraReducers(builder) {
         builder.addCase(fetchPokemons.fulfilled, (state, action) => {
             state.pokemons = action.payload
@@ -53,3 +61,5 @@ export const PokemonSlice = createSlice({
         })
     },
 })
+
+export const { nextPage, prevPage } = PokemonSlice.actions;

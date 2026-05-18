@@ -1,13 +1,14 @@
 import { usePokemon } from "@/hook/action/useAllPokemonUse";
 import { useAllPokemonState } from "@/hook/state/allPokemonState";
 import { PokemonCard } from "@/component";
-
+import { usePagination } from "@/hook/action/usePagination";
 
 const MainPage: React.FC = () => {
-    usePokemon()
-
     const pokemon = useAllPokemonState()
-    
+    const page = pokemon.page
+    const {handleNext, handlePrev} = usePagination();
+    usePokemon(page)
+   
     if (pokemon.isLoading) {
         return (<>Загрузка</>)
     } else return(
@@ -25,6 +26,8 @@ const MainPage: React.FC = () => {
                     stats={pok.stats}
                 />
             ))}
+            <button onClick={() => {handlePrev()}} disabled={page===1}>Назад</button>
+            <button onClick={() => {handleNext()}}>Вперед</button>
         </div>
     )
 }

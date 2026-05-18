@@ -7,7 +7,7 @@ export const rootReducer = combineReducers({
 })
 
 export const rootActions = {
-
+    
 }
 
 export default rootReducer
